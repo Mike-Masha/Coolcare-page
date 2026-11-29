@@ -1,0 +1,582 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    color: #20313b;
+    background: #0c4063;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+
+.site-header,
+.page-content,
+.site-footer {
+    width: min(1100px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid #d9e2e8;
+}
+
+.brand {
+    color: #123f5a;
+    font-size: 1.35rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.site-nav a {
+    color: #0a3368;
+    text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+    text-decoration: underline;
+}
+
+.page-content {
+    padding-block: 2.5rem;
+}
+
+.intro {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.intro h1 {
+    margin: 0 0 0.5rem;
+    color: #123f5a;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+
+.intro p {
+    margin: 0;
+    color: #526873;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+    border: 1px solid #dce5ea;
+    border-radius: 0.75rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(20 55 75 / 6%);
+}
+
+.service-card h2 {
+    margin: 0 0 0.65rem;
+    color: #164f70;
+    font-size: 1.25rem;
+}
+
+.service-card p {
+    margin: 0 0 1.25rem;
+}
+
+.service-link {
+    margin-top: auto;
+    padding: 0.6rem 1rem;
+    border-radius: 0.35rem;
+    color: #fff;
+    background: #17658a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.service-link:hover,
+.service-link:focus-visible {
+    background: #104b68;
+}
+
+.site-footer {
+    padding-block: 1rem;
+    border-top: 1px solid #d9e2e8;
+    color: #526873;
+}
+
+.site-footer p {
+    margin: 0;
+}
+
+/* Medium screens: 2 cards per row. */
+@media (min-width: 600px) {
+    .service-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Desktop screens: 3 cards per row. */
+@media (min-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/*Appliance-images*/
+.d-block.mx-auto {    
+        
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+        
+  
+}
+
+
+
+.marquee {
+    overflow: hidden;
+    width: 100%;
+    margin-top: 3rem;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scrollRight 25s linear infinite;
+}
+.marquee-track img {
+    height: 200px;
+    width: 280px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+  /* starts shifted left and slides right, which loops seamlessly */
+@keyframes scrollRight {
+    from { transform: translateX(-60%); }
+    to   { transform: translateX(0); }
+}
+.marquee:hover .marquee-track {
+    animation-play-state: paused;   /* pauses when someone hovers */
+}
+
+
+/* ==========================
+   COOLCARE CONTACT PAGE
+========================== */
+
+.contact-hero {
+    background-color: #0b2850;
+    color: #ffffff;
+}
+
+.contact-hero > .container > p:first-child {
+    color: #0799f2;
+    letter-spacing: 2px;
+}
+
+.contact-hero .lead {
+    max-width: 650px;
+    color: #e3edf8;
+}
+
+.contact-info {
+    background-color: #0b2850;
+    color: #ffffff;
+}
+
+.contact-detail h3 {
+    color: #0799f2;
+}
+
+.contact-form {
+    background-color: #f1f8fd;
+    border: 1px solid #dbeaf6;
+}
+
+.contact-form .form-label {
+    color: #0b2850;
+    font-weight: 600;
+}
+
+.contact-form .form-control,
+.contact-form .form-select {
+    padding: 12px;
+    border: 1px solid #cbd8e5;
+    border-radius: 8px;
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+    border-color: #0799f2;
+    box-shadow: 0 0 0 0.2rem rgba(7, 153, 242, 0.15);
+}
+
+.contact-form .btn-primary {
+    background-color: #0799f2;
+    border-color: #0799f2;
+    font-weight: 600;
+    padding: 13px;
+}
+
+.contact-form .btn-primary:hover {
+    background-color: #0b2850;
+    border-color: #e7e7e7;
+}
+
+.site-footer {
+    background-color: #0b2850;
+    color: #ffffff;
+}
+
+/* Improve spacing on small screens */
+@media (max-width: 576px) {
+    .contact-hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .contact-hero .lead {
+        font-size: 1rem;
+    }
+}
+
+
+/* CoolCare brand colours */
+:root {
+    --coolcare-navy: #0B2850;
+    --coolcare-blue: #0b63e7;
+    --coolcare-background: #d8e6f1;
+    --coolcare-card: #FFFFFF;
+    --coolcare-text: #243447;
+    --coolcare-border: #D8E6F1;
+}
+
+/* General page styling */
+body {
+    background-color: var(--coolcare-background);
+    color: var(--coolcare-text);
+}
+
+/* Navigation */
+
+
+.navbar {
+    background-color: #4c9ad6;
+}
+
+.brand-name {
+    color: var(--coolcare-navy);
+    font-weight: 800;
+}
+
+.brand-name small {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+}
+
+.logo-mark {
+    color: var(--coolcare-blue);
+    font-size: 2rem;
+}
+
+.navbar .nav-link {
+    color: var(--coolcare-navy);
+    font-weight: 600;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--coolcare-blue);
+}
+
+#mainNav {
+    background-color:#ffffffb0 ;
+}
+/* Buttons */
+.btn-coolcare {
+    background-color: var(--coolcare-blue);
+    border: 1px solid var(--coolcare-blue);
+    color: #ffffff93;
+    font-weight: 600;
+}
+
+.btn-coolcare:hover {
+    background-color: var(--coolcare-navy);
+    border-color: var(--coolcare-navy);
+    color: #ffffffb9;
+}
+
+.btn-outline-coolcare {
+    color: var(--coolcare-navy);
+    border: 2px solid var(--coolcare-navy);
+    font-weight: 600;
+}
+
+.btn-outline-coolcare:hover {
+    background-color: var(--coolcare-navy);
+    color: #FFFFFF;
+}
+
+/* Hero */
+.hero-section {
+    background-color: var(--coolcare-background);
+}
+
+.eyebrow {
+    color: var(--coolcare-blue);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.hero-section h1 {
+    color: var(--coolcare-navy);
+    font-size: clamp(2.2rem, 4vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.hero-section h1 span {
+    color: var(--coolcare-blue);
+    display: block;
+}
+
+.hero-copy {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 540px;
+}
+
+.hero-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(11, 40, 80, 0.15);
+}
+
+
+/*page_section*/
+#about {
+    padding: 60px 0;
+    background-color: #d8e6f1;
+
+}
+
+.page-section {
+    background-color: #d8e6f1;
+
+}
+
+/* Trust points */
+.trust-section {
+    background-color: #FFFFFF;
+    border-top: 1px solid var(--coolcare-border);
+    border-bottom: 1px solid var(--coolcare-border);
+}
+
+.trust-icon {
+    color: var(--coolcare-blue);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.trust-section h2 {
+    color: var(--coolcare-navy);
+    font-weight: 700;
+}
+
+/* Services preview */
+.services-preview {
+    background-color: var(--coolcare-background);
+}
+
+.section-title {
+    color: var(--coolcare-navy);
+    font-weight: 800;
+}
+
+.service-card {
+    background-color: var(--coolcare-card);
+    border: 1px solid var(--coolcare-border);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px rgba(11, 40, 80, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(11, 40, 80, 0.12);
+}
+
+.service-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.service-card h3 {
+    color: var(--coolcare-navy);
+    font-weight: 700;
+}
+
+.service-card p {
+    margin-bottom: 0;
+    line-height: 1.6;
+}
+
+/* Why choose CoolCare */
+.why-section {
+    background-color: #FFFFFF;
+}
+
+.why-card {
+    background-color: var(--coolcare-navy);
+    color: #FFFFFF;
+    padding: 2rem;
+    border-radius: 16px;
+}
+
+.why-card h3 {
+    color: #FFFFFF;
+}
+
+.why-card p {
+    color: #EAF3FA;
+}
+
+/* Final call to action */
+.home-cta {
+    background-color: var(--coolcare-navy);
+    color: #FFFFFF;
+}
+
+.home-cta h2 {
+    font-weight: 800;
+}
+
+.home-cta p {
+    color: #EAF3FA;
+}
+
+/* Mobile adjustments */
+@media (max-width: 767.98px) {
+    .hero-section {
+        padding-top: 2.5rem !important;
+        padding-bottom: 2.5rem !important;
+    }
+
+    .hero-image {
+        height: 280px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.4rem;
+    }
+
+    .service-image {
+        height: 160px;
+    }
+}
+
+
+/* ==========================
+   COOLCARE CONTACT PAGE
+========================== */
+
+.contact-hero {
+    background-color: #0b2850;
+    color: #ffffff;
+}
+
+.contact-hero > .container > p:first-child {
+    color: #0799f2;
+    letter-spacing: 2px;
+}
+
+.contact-hero .lead {
+    max-width: 650px;
+    color: #e3edf8;
+}
+
+.contact-info {
+    background-color: #0b2850;
+    color: #ffffff;
+}
+
+.contact-detail h3 {
+    color: #0799f2;
+}
+
+.contact-form {
+    background-color: #f1f8fd;
+    border: 1px solid #dbeaf6;
+}
+
+.contact-form .form-label {
+    color: #0b2850;
+    font-weight: 600;
+}
+
+.contact-form .form-control,
+.contact-form .form-select {
+    padding: 12px;
+    border: 1px solid #cbd8e5;
+    border-radius: 8px;
+}
+
+.contact-form .form-control:focus,
+.contact-form .form-select:focus {
+    border-color: #0799f2;
+    box-shadow: 0 0 0 0.2rem rgba(7, 153, 242, 0.15);
+}
+
+.contact-form .btn-primary {
+    background-color: #0799f2;
+    border-color: #0799f2;
+    font-weight: 600;
+    padding: 13px;
+}
+
+.contact-form .btn-primary:hover {
+    background-color: #0b2850;
+    border-color: #0b2850;
+}
+
+.site-footer {
+    background-color: #0b2850;
+    color: #ffffff;
+}
+
+/* Improve spacing on small screens */
+@media (max-width: 576px) {
+    .contact-hero h1 {
+        font-size: 2.3rem;
+    }
+
+    .contact-hero .lead {
+        font-size: 1rem;
+    }
+}
